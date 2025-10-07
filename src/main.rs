@@ -1,22 +1,37 @@
-
-trait summary{
-    fn summary(&self)->&String;
+trait  Shape {
+    fn area(&self)->f32;
+    
 }
-struct  User{
-    username:String,
-    age:u8,
-    description:String
+struct Rec{
+    height:f32,
+    width:f32
 }
-impl summary for User{
-    fn summary(&self)->&String {
-        return &self.description;
+impl Shape for Rec {
+    fn area(&self)->f32 {
+        return  self.height*self.width;
     }
 }
+struct Circle{
+    radious:f32
+}
+impl Shape for Circle{
+    fn area(&self)->f32 {
+        return  self.radious*self.radious;
+    }
+}
+fn print_area<T:Shape>(s:T){
+    print!("{}",s.area());
+}
+
 fn main(){
-let user1=User{
-    username:String::from("jaideep"),
-    age:22,
-    description:String::from("i am an sde")
+let rec1=Rec{
+    height:10.0,
+    width:2.0
 };
-println!("{}",user1.summary());
+let circle1=Circle{
+radious:10.0
+};
+print_area(rec1);
+print_area(circle1);
+
 }
